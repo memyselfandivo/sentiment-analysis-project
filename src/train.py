@@ -31,7 +31,7 @@ def split_data(
         )
     return X_train, X_test, y_train, y_test
 
- def train_model(X_train: pd.Series, y_train: pd.Series) -> Pipeline:
+def train_model(X_train: pd.Series, y_train: pd.Series) -> Pipeline:
     """
     Builds and trains a classification pipeline.
     """
