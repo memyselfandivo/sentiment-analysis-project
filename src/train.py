@@ -76,4 +76,3 @@ if __name__ == "__main__":
     args: argparse.Namespace = parser.parse_args()
     main(data_path=args.data, model_path=args.out) 
     df = load_and_validate_data("sentiments.csv")
-# new test comment
