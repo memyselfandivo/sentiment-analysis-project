@@ -207,3 +207,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Trainierte Modelle (werden mit src/train.py erzeugt)
+models/
