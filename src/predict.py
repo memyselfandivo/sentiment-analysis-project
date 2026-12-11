@@ -10,7 +10,7 @@ def load_model(model_path: str) -> Any:
     return load(model_path)
 
     
-    def predict_texts(
+ def predict_texts(
         classifier: Any,
         input_texts: list[str]
 ) -> tuple[list[int], list[float | None]]:
