@@ -16,7 +16,7 @@ on:
       - ".github/workflows/**"
 
 jobs:
-  run-formatter:
+  run-predict:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,6 +33,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run the formatter script
+      # Das Modell liegt wegen .gitignore nicht im Repo,
+      # deshalb wird es hier auf dem Runner frisch trainiert.
+      - name: Train the model
         run: |
-          python src/formatter.py --input data/raw_sales_data.csv --output data/cleaned_sales_data.csv
+          python src/train.py --data data/sentiments.csv --out models/sentiment.joblib
+
+      - name: Run the predict script
+        run: |
+          python src/predict.py --model models/sentiment.joblib "I absolutely loved it" "That was awful"
