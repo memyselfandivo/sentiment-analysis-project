@@ -75,5 +75,4 @@ if __name__ == "__main__":
     parser.add_argument("--out", default="models/sentiment.joblib")
 
     args: argparse.Namespace = parser.parse_args()
-    main(data_path=args.data, model_path=args.out) 
-    df = load_and_validate_data("sentiments.csv")
+    main(data_path=args.data, model_path=args.out)
