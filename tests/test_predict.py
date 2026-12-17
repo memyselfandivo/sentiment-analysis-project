@@ -5,10 +5,11 @@ Ziel ist NICHT die Genauigkeit des Modells zu messen, sondern zu prüfen,
 dass die Pipeline funktioniert: Modell trainieren -> speichern -> laden ->
 vorhersagen, und dass eindeutige Sätze die richtige Klasse bekommen.
 """
+
 import pytest
 
-from src.train import load_and_validate_data, train_model, save_model
 from src.predict import load_model, predict_texts
+from src.train import load_and_validate_data, save_model, train_model
 
 # Das Modell gibt Zahlen zurück, die Challenge spricht von 'positive'/'negative'
 LABELS = {0: "negative", 1: "positive"}
@@ -33,14 +34,17 @@ def classifier(tmp_path_factory):
 
 
 # Bonus-Challenge (DRY): EIN parametrisierter Test statt zwei fast gleicher Tests
-@pytest.mark.parametrize("text, expected", [
-    ("I loved this film, absolutely brilliant and a true masterpiece", "positive"),
-    ("Beautifully shot, well acted and an instant favourite", "positive"),
-    ("Terrible acting, a weak plot and a disappointing ending", "negative"),
-    ("Boring, confusing and poor, I wanted my money back", "negative"),
-    # Negativer Beispielsatz aus Notebook 06 – den erkennt das Modell
-    ("The service was terrible and the food was awful.", "negative"),
-])
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("I loved this film, absolutely brilliant and a true masterpiece", "positive"),
+        ("Beautifully shot, well acted and an instant favourite", "positive"),
+        ("Terrible acting, a weak plot and a disappointing ending", "negative"),
+        ("Boring, confusing and poor, I wanted my money back", "negative"),
+        # Negativer Beispielsatz aus Notebook 06 – den erkennt das Modell
+        ("The service was terrible and the food was awful.", "negative"),
+    ],
+)
 def test_obvious_sentiment(classifier, text, expected):
     """Eindeutige Sätze müssen die richtige Klasse bekommen."""
     preds, _ = predict_texts(classifier, [text])
@@ -48,7 +52,7 @@ def test_obvious_sentiment(classifier, text, expected):
 
 
 def test_prediction_format(classifier):
-    """Pro Text genau eine Vorhersage: Label 0/1 und Wahrscheinlichkeit zwischen 0 und 1."""
+    """Pro Text eine Vorhersage: Label 0/1, Wahrscheinlichkeit zwischen 0 und 1."""
     texts = ["Surprisingly good", "That was bad"]
     preds, probs = predict_texts(classifier, texts)
 
@@ -66,5 +70,7 @@ def test_prediction_format(classifier):
 @pytest.mark.xfail(reason="Datensatz zu klein: Vokabular des Satzes unbekannt")
 def test_notebook_positive_example(classifier):
     """Positiver Beispielsatz aus der Challenge in Notebook 06."""
-    preds, _ = predict_texts(classifier, ["I love this movie, it was fantastic and inspiring!"])
+    preds, _ = predict_texts(
+        classifier, ["I love this movie, it was fantastic and inspiring!"]
+    )
     assert LABELS[preds[0]] == "positive"
